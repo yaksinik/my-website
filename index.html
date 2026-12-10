@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yaksini K – Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2A2140;--muted:#4F4766;--accent:#6240BD;--accent2:#7B5CD6;--glass:rgba(255,255,255,.62);--edge:rgba(255,255,255,.85);--line:rgba(98,64,189,.18);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;--sans:'Manrope','Segoe UI',Arial,sans-serif;
+  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(96px + env(safe-area-inset-top,0px))}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;
+  background:radial-gradient(900px 600px at 80% 0%,#fff,transparent 60%),linear-gradient(160deg,#f6f1ff,#dccdf8 60%,#cdbcf0)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+header,main,footer{position:relative;z-index:1}
+a{color:var(--accent);font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:92px 0}
+h2{font-size:clamp(40px,6vw,64px);margin-bottom:34px}
+h2 em{font-style:italic;color:var(--accent)}
+p{margin:0 0 1em;max-width:60ch}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 20px 50px -24px rgba(80,50,160,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+header{position:sticky;top:0;z-index:20;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}
+.bar{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 22px;border-radius:999px}
+.logo{font-family:var(--serif);font-size:25px;text-decoration:none;color:var(--ink);font-weight:400}
+nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav a{font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;white-space:nowrap;transition:background .2s}
+nav a:hover{background:rgba(98,64,189,.12)}
+nav a.cta{background:var(--accent);color:#fff}
+@media(max-width:860px){.logo{display:none}.bar{padding-left:10px}nav ul{width:100%}}
+.hero{min-height:88vh;display:flex;align-items:center;padding:60px 0 40px}
+.hero h1{font-size:clamp(64px,10vw,128px)}
+.hero h1 em{display:block;font-size:.5em;color:var(--accent)}
+.hero .copy{max-width:520px}
+.lead{font-size:19px;color:var(--muted);margin:22px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{font-family:var(--sans);font-weight:700;font-size:16px;text-decoration:none;padding:14px 28px;border-radius:999px;display:inline-block;cursor:pointer;border:1px solid var(--accent);transition:transform .2s,box-shadow .2s}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 14px 30px -12px rgba(98,64,189,.7)}
+.btn.ghost{background:rgba(255,255,255,.55);color:var(--accent)}
+.btn:hover{transform:translateY(-3px)}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.d2{animation-delay:.15s}.d3{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.about,.contact{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.contact{grid-template-columns:.9fr 1.1fr}
+@media(max-width:860px){.about,.contact{grid-template-columns:1fr}}
+.pad{padding:32px}
+h3{font-size:28px;margin-bottom:14px}
+.edu{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.edu b{display:block;font-weight:700}.edu span{color:var(--muted);font-size:15.5px}
+.grid{display:grid;gap:22px}
+.skills{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.projects{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{padding:28px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -24px rgba(80,50,160,.5),inset 0 1px 0 #fff}
+.skills h3{font-size:24px}
+.proj h3{font-size:31px}.proj p{color:var(--muted);margin:12px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-weight:600;font-size:13.5px;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.more{font-weight:700;font-size:15px;display:inline-block;margin-top:14px}
+.when{font-weight:700;font-size:13.5px;color:var(--accent);letter-spacing:.04em}
+.job h3{margin:6px 0 8px}.job p{margin:0;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.certs{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.certs a{display:block;color:inherit;text-decoration:none;padding:24px 28px;font-weight:400}
+.certs b{font-family:var(--serif);font-weight:400;font-size:26px;display:block;line-height:1.15}
+.certs span{color:var(--muted);font-size:15.5px}
+.certs em{display:block;margin-top:8px;font-weight:700;font-size:15px;font-style:normal;color:var(--accent);text-decoration:underline}
+.contact ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+form{display:grid;gap:16px}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16.5px;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--ink);width:100%}
+textarea{min-height:140px;resize:vertical}
+#note{font-weight:600;min-height:1.5em;margin:0;color:var(--accent)}
+footer{padding:30px 0;color:var(--muted);font-size:14.5px;text-align:center}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none}.reveal{opacity:1;transform:none;transition:none}.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><div class="bar glass">
+  <a class="logo" href="#home">Yaksini K</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
+    <li><a class="cta" href="https://drive.google.com/file/d/1FewZrQaISqk4QcO9mgEySig3qXzFyVs1/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
+  </ul></nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="copy">
+  <h1 class="rise">Yaksini K<em>Frontend Developer</em></h1>
+  <p class="lead rise d2">Third-year Computer Science student building full-stack web apps with React, Express and AI, from refined interfaces to payments and databases.</p>
+  <div class="btns rise d3">
+    <a class="btn primary" href="#projects">Explore My Work</a>
+    <a class="btn ghost" href="#contact">Contact Me</a>
+  </div>
+</div></div></section>
+
+<section class="reveal" id="about"><div class="wrap">
+  <h2>About <em>me</em></h2>
+  <div class="about">
+    <div class="glass pad">
+      <p>I’m a third-year B.Tech Computer Science Engineering student at SRM Institute of Science and Technology, Ramapuram, with a 9.3 CGPA.</p>
+      <p style="margin:0">I’m passionate about frontend development and building full-stack web applications with modern frameworks, databases and AI-driven features.</p>
+    </div>
+    <div class="glass pad">
+      <h3>Education</h3>
+      <ul class="edu">
+        <li><b>B.Tech, Computer Science Engineering</b><span>SRM Institute of Science and Technology, Ramapuram<br>2024–2028 (pursuing) · CGPA 9.3</span></li>
+        <li><b>Higher Secondary (12th), ISC</b><span>Vaels International School · 2024 · 72%</span></li>
+        <li><b>Secondary (10th), ICSE</b><span>Vaels International School · 2022 · 67%</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="reveal" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="grid skills">
+    <div class="card glass"><h3>Frontend</h3><ul class="chips"><li>React.js</li><li>JavaScript (ES6+)</li><li>HTML5</li><li>CSS3</li></ul></div>
+    <div class="card glass"><h3>Backend</h3><ul class="chips"><li>Node.js</li><li>Express.js</li></ul></div>
+    <div class="card glass"><h3>Database &amp; Cloud</h3><ul class="chips"><li>MongoDB</li><li>Firebase</li></ul></div>
+    <div class="card glass"><h3>Payments &amp; AI</h3><ul class="chips"><li>Razorpay API</li><li>Gemini AI</li></ul></div>
+    <div class="card glass"><h3>Other</h3><ul class="chips"><li>Git/GitHub</li><li>Responsive Web Design</li></ul></div>
+  </div>
+</div></section>
+
+<section class="reveal" id="projects"><div class="wrap">
+  <h2>Selected <em>projects</em></h2>
+  <div class="grid projects">
+    <article class="card glass proj">
+      <h3>Family Bill Payment System</h3>
+      <p>A full-stack application that lets families track and split household bills, with secure online payments through Razorpay and real-time data sync using Firebase.</p>
+      <ul class="chips"><li>React.js</li><li>Express.js</li><li>Firebase</li><li>Razorpay</li></ul>
+      <a class="more" href="https://smartbill-solutions.vercel.app/" target="_blank" rel="noopener">Visit live website →</a><br>
+      <a class="more" style="margin-top:4px" href="https://github.com/yaksinik/smartbill-solutions" target="_blank" rel="noopener">Source code on GitHub →</a>
+    </article>
+    <article class="card glass proj">
+      <h3>Sprout LMS</h3>
+      <p>A learning management system with a course assessment platform for creating and taking assessments, with the Gemini AI model generating and evaluating assessment questions.</p>
+      <ul class="chips"><li>React.js</li><li>Express.js</li><li>MongoDB</li><li>Gemini AI</li></ul>
+      <a class="more" href="https://sprout-lms-project.vercel.app/" target="_blank" rel="noopener">Visit live website →</a><br>
+      <a class="more" style="margin-top:4px" href="https://github.com/yaksinik/sprout-lms" target="_blank" rel="noopener">Source code on GitHub →</a>
+    </article>
+  </div>
+</div></section>
+
+<section class="reveal" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="glass pad job">
+    <div class="when">JUNE 2026</div>
+    <h3>Web Development with AI Intern</h3>
+    <p>Sprout Knowledge Solutions Pvt. Ltd., Coimbatore. Completed a hands-on project applying AI tools in the web development workflow, to the company’s standards.</p>
+    <a class="more" href="certs/Sprout_Internship_Letter.pdf" target="_blank" rel="noopener">View internship letter (PDF) →</a>
+  </div>
+  <div class="two">
+    <div class="glass pad job">
+      <div class="when">FEBRUARY 2026</div>
+      <h3>Achievement</h3>
+      <p>Participated in the ZYPH’26 Hackathon / Global Summit – TEXUS’26 at Thoughtworks Technologies, Coimbatore, conducted by SRM Institute of Science and Technology.</p>
+      <a class="more" href="https://drive.google.com/file/d/1avCyDu1LHPkk3Up5KVPXH_vjV0xmnUyy/view?usp=sharing" target="_blank" rel="noopener">View certificate →</a>
+    </div>
+    <div class="glass pad job">
+      <div class="when">JUNE 2026</div>
+      <h3>Volunteering</h3>
+      <p>Volunteer at Green Voice Global, contributing to environmental awareness and sustainability initiatives.</p>
+      <a class="more" href="https://drive.google.com/file/d/1v0tA800qW3XCExR54LcuU01pHAVUGU6Q/view?usp=sharing" target="_blank" rel="noopener">View NGO certificate →</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="reveal" id="certifications"><div class="wrap">
+  <h2>Certifications</h2>
+  <ul class="certs">
+    <li class="card glass"><a href="certs/Sprout_Web_Development_with_AI.pdf" target="_blank" rel="noopener"><b>Web Development with AI</b><span>Sprout Knowledge Solutions Pvt. Ltd. · 2026</span><em>View certificate (PDF)</em></a></li>
+    <li class="card glass" style="padding:0"><a href="certs/Udemy_AI_Engineer_Bootcamp.pdf" target="_blank" rel="noopener"><b>The AI Engineer Course 2026: Complete AI Engineer Bootcamp</b><span>Udemy, by 365 Careers · 29.5 hours</span><em>View certificate (PDF)</em></a></li>
+  </ul>
+</div></section>
+
+<section class="reveal" id="contact"><div class="wrap">
+  <h2>Get in <em>touch</em></h2>
+  <div class="contact">
+    <div class="glass pad">
+      <p>Have an internship, project or question? Send a message and it will open in your email app, addressed to me.</p>
+      <ul>
+        <li><a href="mailto:yaksinik@gmail.com">yaksinik@gmail.com</a></li>
+        <li><a href="tel:+917010305798">+91 7010305798</a></li>
+        <li>Chennai, India</li>
+        <li><a href="https://www.linkedin.com/in/yaksini-k05/" target="_blank" rel="noopener">linkedin.com/in/yaksini-k05</a></li>
+        <li><a href="https://github.com/yaksinik" target="_blank" rel="noopener">github.com/yaksinik</a></li>
+      </ul>
+    </div>
+    <form id="f" class="glass pad">
+      <label>Your name<input id="n" required autocomplete="name"></label>
+      <label>Your email<input id="e" type="email" required autocomplete="email"></label>
+      <label>Message<textarea id="m" required></textarea></label>
+      <button class="btn primary" type="submit">Send message</button>
+      <p id="note" role="status"></p>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Yaksini K · <a href="https://github.com/yaksinik" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/yaksini-k05/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+document.getElementById('f').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var n=document.getElementById('n').value.trim(),e=document.getElementById('e').value.trim(),m=document.getElementById('m').value.trim();
+  window.location.href='mailto:yaksinik@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\n\n'+m);
+  document.getElementById('note').textContent='Opening your email app. Press send there to deliver the message.';
+});
+var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(x){x.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});els.forEach(function(x){io.observe(x)})}
+
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  var R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1:1.5));
+  R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.set(0,0,12);
+  function grad(w,h,st,bl){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,h);
+    st.forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.fillRect(0,0,w,h);
+    bl.forEach(function(b){var r=x.createRadialGradient(b[0]*w,b[1]*h,0,b[0]*w,b[1]*h,b[2]*w);r.addColorStop(0,b[3]);r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,w,h)});
+    var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+  S.background=grad(512,512,[[0,'#f6f1ff'],[.5,'#e3d7fa'],[1,'#cdbcf0']],[[.8,.15,.5,'rgba(255,255,255,.9)'],[.15,.75,.45,'rgba(190,165,245,.7)']]);
+  var envT=grad(1024,512,[[0,'#ffffff'],[.45,'#d9c9fa'],[1,'#7f69b8']],[[.25,.3,.12,'rgba(255,255,255,1)'],[.7,.35,.1,'rgba(255,255,255,1)'],[.5,.7,.2,'rgba(220,200,255,.8)']]);
+  envT.mapping=THREE.EquirectangularReflectionMapping;
+  S.environment=new THREE.PMREMGenerator(R).fromEquirectangular(envT).texture;
+  S.add(new THREE.DirectionalLight(0xffffff,1.1));S.children[0].position.set(4,6,8);
+  var pl=new THREE.PointLight(0xb89cff,1.4,40);pl.position.set(-6,2,6);S.add(pl);
+  function glass(o){return new THREE.MeshPhysicalMaterial(Object.assign({color:0xffffff,metalness:0,roughness:.04,transmission:1,thickness:1.3,ior:1.45,attenuationColor:new THREE.Color(0xc9b3ff),attenuationDistance:3,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.4},o||{}))}
+  var frost=function(){return glass({roughness:.4,thickness:1.6})};
+  var silver=new THREE.MeshStandardMaterial({color:0xcfc4ec,metalness:1,roughness:.18,envMapIntensity:1.3});
+  var H=new THREE.Group();S.add(H);
+  var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.2,.4,180,28),glass());H.add(knot);
+  var orb=new THREE.Mesh(new THREE.SphereGeometry(.7,48,48),glass({thickness:2}));orb.position.set(-1.6,1.4,1.2);H.add(orb);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(2.2,.03,16,120),silver);ring.rotation.x=1.2;H.add(ring);
+  var items=[];
+  function add(g,m,x,y,z,sp){var o=new THREE.Mesh(g,m);o.position.set(x,y,z);S.add(o);items.push([o,y,sp,Math.random()*6])}
+  var sp=function(r){return new THREE.SphereGeometry(r,40,40)};
+  add(new THREE.IcosahedronGeometry(1,0),frost(),-5.5,-3,-1,.6);
+  add(sp(.9),glass(),5.5,-5.5,-2,.5);
+  add(new THREE.OctahedronGeometry(1.1,0),frost(),-4.5,-8.5,0,.7);
+  add(sp(.5),silver,4,-9,1,.9);
+  add(new THREE.DodecahedronGeometry(1,0),frost(),5.5,-12,-1,.5);
+  add(sp(1.1),glass({thickness:2}),-5,-14.5,-1,.4);
+  add(sp(.35),silver,-2.5,-5,2,1);
+  add(new THREE.TorusGeometry(.9,.3,24,60),glass(),4.5,-16.5,0,.6);
+  add(sp(.45),silver,0,-18,2,.8);
+  add(sp(.8),glass(),-3.5,-1,-3,.5);
+  var rb=[];
+  [[-4,-3.5,-4,.9],[-10,-9,-5,1.1],[-16,-15.5,-4,.8]].forEach(function(p){
+    var g=new THREE.PlaneGeometry(22,1.4,180,10),m=new THREE.Mesh(g,glass({side:THREE.DoubleSide,thickness:.6,roughness:.08}));
+    m.position.set(0,p[1],p[2]);S.add(m);rb.push([m,g.attributes.position.array.slice(),p[3]])});
+  var N=380,pa=new Float32Array(N*3);for(var i=0;i<N*3;i+=3){pa[i]=(Math.random()-.5)*26;pa[i+1]=-Math.random()*22+2;pa[i+2]=(Math.random()-.5)*12-2}
+  var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+  var pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:.07,transparent:true,opacity:.95,sizeAttenuation:true}));S.add(pts);
+  var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();
+    var wide=w>900;H.position.set(wide?3.6:0,wide?0:-2.2,wide?0:-2);H.scale.setScalar(wide?1:.7)}
+  size();addEventListener('resize',function(){size();if(still)frame()});
+  var clk=new THREE.Clock(),vis=true;document.addEventListener('visibilitychange',function(){vis=!document.hidden});
+  function frame(){
+    var t=still?0:clk.getElapsedTime(),sy=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    H.rotation.y=mx*.7+t*.15;H.rotation.x=my*.4;knot.rotation.x=t*.2;knot.rotation.z=t*.12;orb.position.y=1.4+Math.sin(t*.8)*.25;ring.rotation.z=t*.25;
+    items.forEach(function(it){var o=it[0];o.position.y=it[1]+Math.sin(t*it[2]+it[3])*.35;o.rotation.y=t*it[2]*.3+it[3];o.rotation.x=t*it[2]*.2});
+    rb.forEach(function(r){var a=r[0].geometry.attributes.position,o=r[1],k=r[2];
+      for(var i=0;i<a.array.length;i+=3){var x=o[i],y=o[i+1];a.array[i+1]=y+Math.sin(x*.45+t*.6*k)*1.1;a.array[i+2]=Math.cos(x*.35+t*.5*k)*.9+y*Math.sin(x*.3+t*.4)*.9}
+      a.needsUpdate=true;r[0].geometry.computeVertexNormals()});
+    pts.rotation.y=t*.01;
+    var tx=mx*1.4,ty=-sy*19-my*.9;C.position.x+=(tx-C.position.x)*.06;C.position.y+=(ty-C.position.y)*.06;C.lookAt(0,C.position.y,0);
+    R.render(S,C);if(!still)requestAnimationFrame(frame)}
+  if(still){frame();addEventListener('scroll',frame)}else{(function go(){if(vis)frame();else requestAnimationFrame(go)})()}
+}catch(e){}
+</script>
+</body>
+</html>
